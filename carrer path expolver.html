@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>emango · career pathways</title>
+    <!-- Font Awesome 6 (free) for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        /* navigation — emango‑like fresh gradient */
+        .navbar {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 8px 20px -6px rgba(0, 20, 40, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            border-bottom: 3px solid #d0e2ff;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.9rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(145deg, #1f4f8a, #3b7fd9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo span {
+            background: none;
+            color: #ff9f1c;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            font-weight: 500;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e66;
+            transition: 0.2s;
+            font-size: 1.1rem;
+        }
+        .nav-links a:hover {
+            color: #1f4f8a;
+            border-bottom: 2px solid #ffb347;
+        }
+
+        /* main header */
+        .hero {
+            max-width: 1200px;
+            margin: 2.5rem auto 1.5rem;
+            padding: 0 2rem;
+        }
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #103c68, #3069b0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            color: #475569;
+            border-left: 5px solid #ffb347;
+            padding-left: 1.2rem;
+        }
+
+        /* quiz card + steps */
+        .quiz-wrapper {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .step-indicator {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+        .step {
+            background: white;
+            padding: 0.5rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #64748b;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border: 1px solid #dde7f0;
+        }
+        .step.active {
+            background: #1f4f8a;
+            color: white;
+            border-color: #1f4f8a;
+            box-shadow: 0 10px 18px -8px #1f4f8a70;
+        }
+
+        .question-container {
+            background: white;
+            border-radius: 40px;
+            padding: 2rem 2.5rem;
+            box-shadow: 0 25px 40px -20px rgba(0,55,120,0.2);
+            border: 1px solid rgba(255,255,255,0.6);
+            backdrop-filter: blur(2px);
+            transition: 0.3s;
+        }
+
+        .question-text {
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #0b2a44;
+            margin-bottom: 2rem;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2.8rem;
+        }
+
+        .option-btn {
+            background: #f0f6ff;
+            border: 2px solid transparent;
+            padding: 1.2rem 0.8rem;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #1e3a5f;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            box-shadow: 0 4px 8px #dde9f5;
+        }
+        .option-btn i {
+            color: #ff9f1c;
+            font-size: 1.4rem;
+        }
+        .option-btn:hover {
+            background: #e4efff;
+            border-color: #ffb347;
+            transform: scale(1.02);
+            box-shadow: 0 12px 18px -10px #2060b0;
+        }
+        .option-btn.selected {
+            background: #1f4f8a;
+            color: white;
+            border-color: #ffb347;
+        }
+        .option-btn.selected i {
+            color: white;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-buttons button {
+            background: white;
+            border: 2px solid #cdddec;
+            padding: 0.9rem 2.2rem;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #244e7a;
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 5px 12px #e0ecfe;
+        }
+        .nav-buttons button:hover:not(:disabled) {
+            background: #1f4f8a;
+            border-color: #1f4f8a;
+            color: white;
+            box-shadow: 0 12px 18px -8px #244e7a;
+        }
+        .nav-buttons button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* career cards result section */
+        .result-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+        .result-section h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #1a344d;
+            margin-bottom: 0.4rem;
+        }
+        .result-section .subhead {
+            color: #54749e;
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            border-left: 4px solid #ffb347;
+            padding-left: 1.2rem;
+        }
+
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .career-card {
+            background: white;
+            border-radius: 32px;
+            padding: 1.8rem 1.5rem;
+            transition: all 0.25s;
+            box-shadow: 0 20px 30px -12px #bac8db;
+            border: 1px solid rgba(255,255,255,0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column;
+        }
+        .career-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 32px 40px -16px #1f4f8a99;
+        }
+        .career-icon {
+            font-size: 2.6rem;
+            background: #ecf3ff;
+            width: 70px;
+            height: 70px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1f4f8a;
+            margin-bottom: 1.5rem;
+            border: 2px dashed #ffb347;
+        }
+        .career-title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #0b2a44;
+            margin-bottom: 0.5rem;
+        }
+        .career-desc {
+            color: #3f5575;
+            margin: 0.6rem 0 1rem;
+            font-size: 1rem;
+        }
+        .match-badge {
+            background: #fef3e2;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            color: #b85e00;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            width: fit-content;
+            border: 1px solid #ffd8a9;
+            margin-top: auto;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #6c86a3;
+            border-top: 1px solid #cddeef;
+            margin-top: 3rem;
+            font-weight: 400;
+        }
+
+        /* small tweaks */
+        @media (max-width: 650px) {
+            .question-text { font-size: 1.5rem; }
+            .option-btn { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- navigation – emango style -->
+    <nav class="navbar">
+        <div class="logo">emango<span>⚡</span></div>
+        <div class="nav-links">
+            <a href="#">Explore</a>
+            <a href="#">Paths</a>
+            <a href="#">Quiz</a>
+            <a href="#">Guides</a>
+        </div>
+        <div style="margin-left: auto; color:#1f4f8a;"><i class="fas fa-user-circle" style="font-size:2rem;"></i></div>
+    </nav>
+
+    <!-- main hero -->
+    <div class="hero">
+        <h1>find your future · career compass</h1>
+        <p>answer three quick questions — get personalised career sparks</p>
+    </div>
+
+    <!-- interactive quiz card -->
+    <div class="quiz-wrapper">
+        <div class="step-indicator">
+            <div class="step active" id="step1-label">1 · interest</div>
+            <div class="step" id="step2-label">2 · style</div>
+            <div class="step" id="step3-label">3 · goal</div>
+        </div>
+
+        <div class="question-container" id="quizContainer">
+            <!-- dynamic question and options injected via js -->
+            <div class="question-text" id="questionText">Loading...</div>
+            <div class="options-grid" id="optionsGrid"></div>
+
+            <div class="nav-buttons">
+                <button id="prevBtn" disabled><i class="fas fa-arrow-left"></i> previous</button>
+                <button id="nextBtn">next <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <p style="text-align:center; margin-top:1rem; color:#74869c;">
+                <i class="fas fa-sparkle" style="color:#ffb347;"></i> your matches update live
+            </p>
+        </div>
+    </div>
+
+    <!-- career recommendation cards (dynamic) -->
+    <section class="result-section" id="resultSection">
+        <h2>✨ suggested pathways</h2>
+        <div class="subhead">based on your answers · scores show affinity</div>
+        <div class="career-grid" id="careerGrid">
+            <!-- cards will be populated from js -->
+        </div>
+    </section>
+
+    <footer>
+        <i class="fas fa-compass"></i> emango pathways · navigate your potential · © 2025
+    </footer>
+
+    <script>
+        (function() {
+            // ---------- career database (like emango style) ----------
+            const careers = [
+                { 
+                    title: 'AI engineer', 
+                    icon: 'fa-robot',
+                    desc: 'Build intelligent systems, machine learning, and neural networks.',
+                    tags: ['tech', 'build', 'innovate']
+                },
+                { 
+                    title: 'product manager', 
+                    icon: 'fa-chart-line',
+                    desc: 'Lead cross‑functional teams, define vision, and launch products.',
+                    tags: ['lead', 'business', 'creative']
+                },
+                { 
+                    title: 'digital marketer', 
+                    icon: 'fa-megaphone',
+                    desc: 'Craft campaigns, analyse data, and grow online presence.',
+                    tags: ['creative', 'people', 'business']
+                },
+                { 
+                    title: 'UX designer', 
+                    icon: 'fa-pen-ruler',
+                    desc: 'Design intuitive interfaces, user research, and prototypes.',
+                    tags: ['creative', 'build', 'people']
+                },
+                { 
+                    title: 'data scientist', 
+                    icon: 'fa-chart-pie',
+                    desc: 'Interpret data, build models, and uncover insights.',
+                    tags: ['tech', 'analyze', 'innovate']
+                },
+                { 
+                    title: 'full‑stack dev', 
+                    icon: 'fa-code',
+                    desc: 'Create web apps, frontend & backend, databases.',
+                    tags: ['tech', 'build', 'creative']
+                },
+                { 
+                    title: 'consultant', 
+                    icon: 'fa-briefcase',
+                    desc: 'Solve business problems, strategy, and operations.',
+                    tags: ['business', 'people', 'analyze']
+                },
+                { 
+                    title: 'content creator', 
+                    icon: 'fa-video',
+                    desc: 'Produce engaging videos, writing, and storytelling.',
+                    tags: ['creative', 'people', 'build']
+                }
+            ];
+
+            // quiz structure: three questions, each with options that map to tags
+            const questions = [
+                {   // q0 : interest
+                    text: 'what excites you most?',
+                    options: [
+                        { label: 'building & tech', icon: 'fa-laptop-code', tags: ['tech', 'build'] },
+                        { label: 'ideas & creativity', icon: 'fa-paint-brush', tags: ['creative'] },
+                        { label: 'people & impact', icon: 'fa-handshake', tags: ['people', 'lead'] },
+                        { label: 'strategy & data', icon: 'fa-chart-simple', tags: ['analyze', 'business'] }
+                    ]
+                },
+                {   // q1 : style
+                    text: 'how do you prefer to work?',
+                    options: [
+                        { label: 'collaborative', icon: 'fa-users', tags: ['people', 'lead'] },
+                        { label: 'solo deep work', icon: 'fa-microchip', tags: ['tech', 'analyze'] },
+                        { label: 'fast‑paced', icon: 'fa-rocket', tags: ['innovate', 'build'] },
+                        { label: 'structured', icon: 'fa-list-check', tags: ['business', 'analyze'] }
+                    ]
+                },
+                {   // q2 : goal
+                    text: 'what’s your main goal?',
+                    options: [
+                        { label: 'innovate', icon: 'fa-flask', tags: ['innovate', 'tech'] },
+                        { label: 'lead teams', icon: 'fa-people-group', tags: ['lead', 'people'] },
+                        { label: 'build products', icon: 'fa-cubes', tags: ['build', 'creative'] },
+                        { label: 'solve problems', icon: 'fa-puzzle-piece', tags: ['analyze', 'business'] }
+                    ]
+                }
+            ];
+
+            // ---------- state ----------
+            let currentStep = 0;                // 0,1,2
+            const answers = [null, null, null]; // store selected option index per question
+
+            // DOM elements
+            const stepLabels = [document.getElementById('step1-label'), document.getElementById('step2-label'), document.getElementById('step3-label')];
+            const questionText = document.getElementById('questionText');
+            const optionsGrid = document.getElementById('optionsGrid');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const careerGrid = document.getElementById('careerGrid');
+
+            // helper: render current question based on currentStep
+            function renderQuestion() {
+                const q = questions[currentStep];
+                questionText.innerText = q.text;
+
+                // build options html
+                let htmlStr = '';
+                q.options.forEach((opt, idx) => {
+                    const selectedClass = (answers[currentStep] === idx) ? 'selected' : '';
+                    htmlStr += `
+                        <div class="option-btn ${selectedClass}" data-opt-index="${idx}">
+                            <i class="fas ${opt.icon}"></i> ${opt.label}
+                        </div>
+                    `;
+                });
+                optionsGrid.innerHTML = htmlStr;
+
+                // attach click listeners to each option
+                document.querySelectorAll('.option-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const idx = e.currentTarget.dataset.optIndex;
+                        if (idx !== undefined) {
+                            // update answer for current step
+                            answers[currentStep] = parseInt(idx, 10);
+                            // re-render question to show selected style (and also update career cards)
+                            renderQuestion();
+                            updateCareerRecommendations();
+                            // enable next button if current question has answer (it does now)
+                            updateNavButtons();
+                        }
+                    });
+                });
+
+                // update step indicator active class
+                stepLabels.forEach((el, i) => {
+                    if (i === currentStep) el.classList.add('active');
+                    else el.classList.remove('active');
+                });
+
+                updateNavButtons();
+            }
+
+            // enable/disable prev/next
+            function updateNavButtons() {
+                prevBtn.disabled = (currentStep === 0);
+                // next enabled only if answer exists for current question
+                if (answers[currentStep] !== null) {
+                    nextBtn.disabled = false;
+                } else {
+                    nextBtn.disabled = true;
+                }
+
+                // if it's the last question, change button text
+                if (currentStep === questions.length - 1) {
+                    nextBtn.innerHTML = 'finish <i class="fas fa-check"></i>';
+                } else {
+                    nextBtn.innerHTML = 'next <i class="fas fa-arrow-right"></i>';
+                }
+            }
+
+            // handle next click
+            function handleNext() {
+                if (answers[currentStep] === null) {
+                    alert('please select an option first');
+                    return;
+                }
+                if (currentStep < questions.length - 1) {
+                    currentStep++;
+                    renderQuestion();
+                } else {
+                    // already on last step -> just stay, but we can trigger a final highlight
+                    updateCareerRecommendations();
+                }
+            }
+
+            // handle previous click
+            function handlePrev() {
+                if (currentStep > 0) {
+                    currentStep--;
+                    renderQuestion();
+                }
+            }
+
+            // ------- career scoring based on tags -------
+            function computeScores() {
+                // count tag occurrences from selected answers
+                const tagWeight = {};
+                answers.forEach(ansIdx => {
+                    if (ansIdx === null) return;
+                    // which question? we need to retrieve tags from that option
+                    // but we need to map answer index to actual tags. easier: loop through questions & answers.
+                });
+
+                // safer: iterate questions and use answers array
+                for (let qIdx = 0; qIdx < questions.length; qIdx++) {
+                    const optIdx = answers[qIdx];
+                    if (optIdx === null) continue;
+                    const tags = questions[qIdx].options[optIdx].tags; // array of tags
+                    tags.forEach(t => {
+                        tagWeight[t] = (tagWeight[t] || 0) + 1;
+                    });
+                }
+
+                // now compute for each career a match score (0 to 3)
+                const careerScores = careers.map(career => {
+                    let match = 0;
+                    career.tags.forEach(tag => {
+                        match += tagWeight[tag] || 0;
+                    });
+                    // also count if any tag matches -> but total max possible is 3*? (max tag repeat). use raw sum.
+                    return { career, score: match };
+                });
+
+                // sort descending by score
+                careerScores.sort((a, b) => b.score - a.score);
+                return careerScores;
+            }
+
+            // update career grid cards
+            function updateCareerRecommendations() {
+                const scored = computeScores();
+                let gridHtml = '';
+
+                if (scored.length === 0) {
+                    // fallback (if no answers): just show all with score 0
+                    careers.forEach(c => {
+                        gridHtml += generateCareerCard(c, 0);
+                    });
+                } else {
+                    scored.forEach(item => {
+                        gridHtml += generateCareerCard(item.career, item.score);
+                    });
+                }
+                careerGrid.innerHTML = gridHtml;
+            }
+
+            function generateCareerCard(career, score) {
+                // map score to a badge text
+                let matchText = '';
+                if (score >= 3) matchText = '🔥 top match';
+                else if (score === 2) matchText = '✨ strong fit';
+                else if (score === 1) matchText = '🌱 interest';
+                else matchText = '🤍 explore';
+
+                return `
+                    <div class="career-card">
+                        <div class="career-icon"><i class="fas ${career.icon}"></i></div>
+                        <div class="career-title">${career.title}</div>
+                        <div class="career-desc">${career.desc}</div>
+                        <div class="match-badge"><i class="fas fa-bolt"></i> ${matchText}</div>
+                    </div>
+                `;
+            }
+
+            // initial render (question 0)
+            renderQuestion();
+            updateCareerRecommendations(); // shows all with score 0 initially
+
+            // event listeners
+            prevBtn.addEventListener('click', handlePrev);
+            nextBtn.addEventListener('click', handleNext);
+
+            // optional: update when answers change (already called inside option click)
+            // also we need to update cards when we navigate (but answers unchanged, so fine)
+            // but on next/prev, cards should stay consistent, so no extra call needed.
+            // however after prev/next we can call update to keep freshness, but not necessary if answers same.
+            // let's call update after navigation as well to reflect any possible answer carryover? but answers unchanged, so fine.
+
+            // tiny extra: if you press next/finish we already recalc via answer change.
+            // but we also recalc after navigation if an answer is already there? maybe not needed.
+            // I'll add update after renderQuestion to keep cards synced:
+            const originalRender = renderQuestion;
+            renderQuestion = function() {
+                originalRender();
+                updateCareerRecommendations(); // keep cards in sync with answers
+            };
+            // re-run to attach
+            renderQuestion();
+
+            // also initial update (with all null answers) -> scores zero, cards appear
+        })();
+    </script>
+    <!-- subtle fix: make sure the overridden function works, also reinstate step indicator style on first load -->
+    <script>
+        (function secondary() {
+            // ensure step indicator active after possible override
+            const step0 = document.getElementById('step1-label');
+            if(step0) step0.classList.add('active');
+        })();
+    </script>
+</body>
+</html>
